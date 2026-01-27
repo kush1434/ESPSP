@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All American Boys - Interactive Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px 30px 20px;
+            border-bottom: 2px solid #1a1a1a;
+            margin-bottom: 30px;
+        }
+
+        .header img {
+            max-width: 300px;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+            border: 2px solid #1a1a1a;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1em;
+            color: #666;
+        }
+
+        .header .authors {
+            font-size: 0.9em;
+            color: #999;
+            margin-top: 8px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            padding: 12px 20px;
+            background: #ffffff;
+            border: 2px solid #1a1a1a;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .nav-btn.active {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-header {
+            font-size: 1.6em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .subsection-header {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin: 25px 0 15px 0;
+        }
+
+        .content-block {
+            margin-bottom: 20px;
+            font-size: 1em;
+            color: #333;
+        }
+
+        .content-block p {
+            margin-bottom: 15px;
+        }
+
+        .info-box {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f8f8;
+            border-left: 3px solid #1a1a1a;
+        }
+
+        .info-box h4 {
+            font-size: 1em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .quote-box {
+            margin: 20px 0;
+            padding: 20px;
+            border-left: 3px solid #1a1a1a;
+            font-style: italic;
+            background: #fafafa;
+        }
+
+        .evidence-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f8f8;
+            border-left: 2px solid #666;
+        }
+
+        .evidence-item strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .placeholder {
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff3cd;
+            border-left: 3px solid #ffc107;
+            color: #856404;
+        }
+
+        .placeholder strong {
+            display: block;
+            margin-bottom: 10px;
+            color: #856404;
+        }
+
+        .simple-list {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .simple-list li {
+            margin-bottom: 10px;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .theme-card {
+            padding: 15px;
+            background: #fafafa;
+            border-left: 3px solid #1a1a1a;
+        }
+
+        .theme-card h4 {
+            font-size: 0.95em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .poll-box {
+            margin: 20px 0;
+            padding: 20px;
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+        }
+
+        .poll-box h3 {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .poll-option {
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: #ffffff;
+            border: 1px solid #d0d0d0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .poll-option:hover {
+            border-color: #1a1a1a;
+            background: #f0f0f0;
+        }
+
+        .poll-result {
+            margin: 15px 0;
+        }
+
+        .poll-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .poll-bar {
+            width: 100%;
+            height: 30px;
+            background: #f0f0f0;
+            position: relative;
+        }
+
+        .poll-bar-fill {
+            height: 100%;
+            background: #1a1a1a;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            color: #ffffff;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .choice-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: #ffffff;
+            border: 2px solid #1a1a1a;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .choice-btn:hover {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #f8f8f8;
+            border: 1px solid #d0d0d0;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .back-btn:hover {
+            background: #e0e0e0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .nav-buttons {
+                flex-direction: column;
+            }
+            .nav-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>All American Boys</h1>
+            <img src="https://upload.wikimedia.org/wikipedia/en/c/c2/All_American_Boys_2015_cover.jpeg" alt="All American Boys book cover">
+            <p class="subtitle">Interactive Analysis - Exploring Racism and Oppression</p>
+            <p class="authors">By Jason Reynolds & Brendan Kiely</p>
+            <p><strong>Project by:</strong> Kush Shah, Mason Lipumano & Davian Olarte</p>
+        </header>
+
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+            <button class="nav-btn" onclick="showSection('system-exposed')">System Exposed</button>
+            <button class="nav-btn" onclick="showSection('four-is')">The 4 I's</button>
+            <button class="nav-btn" onclick="showSection('breaking-point')">Breaking Point</button>
+            <button class="nav-btn" onclick="showSection('resistance')">Resistance & Revolution</button>
+            <button class="nav-btn" onclick="showSection('story')">Interactive Story</button>
+            <button class="nav-btn" onclick="showSection('connections')">Mirror to Society</button>
+            <button class="nav-btn" onclick="showSection('interviews')">Interviews</button>
+            <button class="nav-btn" onclick="showSection('action')">Take Action</button>
+        </div>
+
+        <!-- OVERVIEW SECTION -->
+        <div class="section active" id="overview">
+            <h2 class="section-header">What If This Was You?</h2>
+            
+            <div class="quote-box" style="background: #1a1a1a; color: #ffffff; border-left: 3px solid #ffffff;">
+                <p style="color: #ffffff; font-size: 1.1em; font-weight: 600;">"I was just a kid. I was a kid who was just trying to get a bag of chips. But at that moment, I wasn't a kid. I was a criminal. I was a threat. I was everything they wanted me to be."</p>
+                <p style="color: #cccccc; margin-top: 10px; font-style: normal;">— Rashad Butler</p>
+            </div>
+            
+            <div class="poll-box">
+                <p style="margin-bottom: 15px;">Friday night. You stop at a corner store for chips before heading to a party. Someone trips over you. The chips fall. Suddenly, a police officer slams you to the ground and beats you brutally. No questions asked. Just violence based on assumptions about your race.</p>
+                <p style="font-weight: 600; font-size: 1.1em; margin-top: 20px;">What if this was you?</p>
+            </div>
+
+            <div class="content-block">
+                <p><strong>All American Boys</strong> is told through the alternating perspectives of Rashad Butler, a Black teenager brutally beaten by a police officer, and Quinn Collins, a white student who witnesses the assault.</p>
+                
+                <p>The story examines how one act of police brutality fractures a community, forces students to confront racism, and challenges individuals to decide whether to stand up for justice.</p>
+            </div>
+
+            <h3 class="subsection-header">Our Vision</h3>
+            <div class="info-box">
+                <p><strong>Creative Vision:</strong> Make an interactive website that dives into racism in All-American Boys and includes stories and real-world connections to make people think and make relations.</p>
+                <p style="margin-top: 15px;"><strong>Target Audience:</strong> The people who are particularly affected by the system of ideological oppressions, like racism and classism and certain ethnic groups that could relate to the problems that Rashad and or Quinn go through. To make them feel heard.</p>
+            </div>
+
+            <h3 class="subsection-header">Main Characters</h3>
+            <div class="info-box">
+                <h4>Rashad Butler</h4>
+                <p>A 16-year-old Black ROTC student who is violently assaulted by police based on assumptions tied to his race.</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Quinn Collins</h4>
+                <p>A 16-year-old white student and basketball player who witnesses the assault and must navigate loyalty, guilt, and the choice to become an ally.</p>
+            </div>
+
+            <h3 class="subsection-header">Soundtrack</h3>
+            <div class="content-block">
+                <p>This song captures the emotional journey of pain, resistance, and hope throughout the story:</p>
+            </div>
+            
+            <div class="info-box">
+                <h4>"I Can't Breathe" - H.E.R</h4>
+                <iframe style="border-radius:12px; margin-top: 10px;" src="https://www.youtube.com/watch?v=E-1Bf_XWaPE" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+        
+        </div>
+
+        <!-- SYSTEM EXPOSED SECTION -->
+        <div class="section" id="system-exposed">
+            <h2 class="section-header">The System Exposed</h2>
+            
+            <div class="content-block">
+                <p>The main system of oppression that All American Boys ties into is mainly ideological, given the fact that the book ties into racism and also classism in many parts of the book. Racial profiling and stereotypes plays a huge role in the main system of oppression because the novel illustrates how Black characters (like Rashad) are majorly viewed in a lens of suspicion, mainly labeled as "thugs" or even dangerous, regardless of how they act, or treat another person, it's as though they're living in a stereotype they didn't create but have to live through.</p>
+                
+                <p>The main oppression in "All American Boys" is ideological oppression because of racism and classism. It shows how racial profiling and stereotypes make Black characters like Rashad seem like "thugs" no matter what they do. It traps them in stereotypes and holds them back.</p>
+            </div>
+
+            <h3 class="subsection-header">Key Evidence from the Text</h3>
+            
+            <div class="evidence-item">
+                <strong>Quote 1:</strong>
+                <p>"My father had always told me, 'Rashad, if you ever get stopped by the police, you do exactly what they say. You don't talk back. You don't move too fast. You make sure they can see your hands.'" (Rashad)</p>
+            </div>
+
+            <div class="evidence-item">
+                <strong>Quote 2:</strong>
+                <p>The most powerful ideological shift occurs when the students refuse to accept the system's silence.</p>
+                <p>"RASHAD IS ABSENT AGAIN TODAY." (The Graffiti)</p>
+            </div>
+
+            <div class="evidence-item">
+                <strong>Quote 3:</strong>
+                <p>"I was just a kid. I was a kid who was just trying to get a bag of chips. But at that moment, I wasn't a kid. I was a criminal. I was a threat. I was everything they wanted me to be." (Rashad)</p>
+            </div>
+        </div>
+
+        <!-- FOUR I'S SECTION -->
+        <div class="section" id="four-is">
+            <h2 class="section-header">The 4 I's of Oppression</h2>
+
+            <div class="info-box" style="background: #1a1a1a; color: #ffffff; border-left: 3px solid #ffffff;">
+                <h4 style="color: #ffffff;">IDEOLOGICAL - Beliefs & Stereotypes that Justify Oppression</h4>
+            </div>
+
+            <div class="content-block">
+                <p><strong>How it appears in the book:</strong> When Rashad is in Jerry's corner store, a woman trips over him, and the police officer, Paul, immediately assumes Rashad is attacking and stealing, and before Rashad could explain this easy misunderstanding he's on the ground and beaten, no questions asked, but Paul instead assumes based on the color of his skin.</p>
+                
+                <p><strong>Real-world connection:</strong> This sort of mirrors the real life concept of implicit bias where Black children are seen as older and more aggressive compared to other peers. Also examples are Trayvon Martin and Tamir Rice.</p>
+            </div>
+
+            <div class="content-block">
+                <p>This is important because ideological oppression is where it all stems from. If people think Black teens are dangerous, then that justifies the actions that discriminate against them. It's like a base that holds up against all the other types of oppression.</p>
+            </div>
+
+            <div class="info-box" style="background: #1a1a1a; color: #ffffff; border-left: 3px solid #ffffff; margin-top: 30px;">
+                <h4 style="color: #ffffff;">INSTITUTIONAL - Laws, Policies, Organizational Practices</h4>
+            </div>
+
+            <div class="content-block">
+                <p><strong>How it appears in the book:</strong> The media on the report for Rashad's case immediately mentions Rashad's baggy clothes and also the fact that he was resisting to try and make it better for the cop to seem less guilty, then the media focuses on the cop's background and his clean record while leaving Rashad's brokenness not as a priority.</p>
+                
+                <p><strong>Real-world connection:</strong> Just like in the real world most cases are slept under the rug, like Michael Brown or Eric Garner. Prosecutors work closely with news anchors, creating many conflicts to grand juries, often resulting in no result for the victim.</p>
+            </div>
+
+            <div class="content-block">
+                <p>When institutions protect bad cops, it sends a message that lives being affected by them don't matter as much. This reinforces the ideological beliefs and makes it harder for individuals to speak up as they won't be backed up.</p>
+            </div>
+
+            <div class="info-box" style="background: #1a1a1a; color: #ffffff; border-left: 3px solid #ffffff; margin-top: 30px;">
+                <h4 style="color: #ffffff;">INTERPERSONAL - Individual Actions Between People</h4>
+            </div>
+
+            <div class="content-block">
+                <p><strong>How it appears in the book:</strong> During the time of Rashad's injury, the basketball team becomes a huge example of interpersonal conflict. Players that were loyal to Paul like Guzzo physically and socially intimidate the people who support Rashad.</p>
+                
+                <p><strong>Real-world connection:</strong> In the real world we mainly see interpersonal oppression in schools and or workplaces, mainly people see injustice or down right racism and look to the other room because they don't want to lose their image or friends that they had. This sort of social pressure acts as a tool to maintain the oppression by weeding out the people who try to stand up for what's right.</p>
+            </div>
+
+            <div class="content-block">
+                <p>This type of oppression is powerful because it makes you choose between doing what's right and keeping your friends. When Guzzo threatens people who support Rashad, he makes sure everyone stays quiet, and this continues the institutional and ideological oppressions.</p>
+            </div>
+
+            <div class="info-box" style="background: #1a1a1a; color: #ffffff; border-left: 3px solid #ffffff; margin-top: 30px;">
+                <h4 style="color: #ffffff;">INTERNALIZED - When Oppressed Groups Believe Negative Messages About Themselves</h4>
+            </div>
+
+            <div class="content-block">
+                <p><strong>How it appears in the book:</strong> A huge example of internalized oppression in the book is the message that Rashad's father tries to drill into Rashad's head ever since he was little, lecturing how to speak proper, dress and the methods to avoid the police as much as possible. He hates Spoony's (Rashad's older brother) dreadlocks and baggy clothes because of the appearance it could give to other people like cops. Even when the father hears about Rashad's arrest he asks "What were you doing?", even though it was clearly the police officer's fault. Assuming Rashad did something to provoke the cop but that was not the case.</p>
+                
+                <p><strong>Real-world connection:</strong> This connects to the real world through respectability politics, the belief that a person must act, dress, speak a different way to not be seen as a threat to others, even though it is not who they are. Many older Black generations have had to adopt stricter "survival" skills to try and get by and just live without getting persecuted for the color of their skin.</p>
+            </div>
+
+            <div class="content-block">
+                <p>This is how oppression keeps itself alive when nobody's watching. If Black people consider themselves as discriminated and discriminate against themselves, the system won't have to work as hard. This is the result of living under such oppressions for so long.</p>
+            </div>
+        </div>
+
+        <!-- BREAKING POINT SECTION -->
+        <div class="section" id="breaking-point">
+            <h2 class="section-header">Breaking Point: When Trauma Peaks</h2>
+
+            <h3 class="subsection-header">Specific Scene/Moment</h3>
+            <div class="content-block">
+                <p>Rashad's beating at the store and hospital stay.</p>
+            </div>
+
+            <h3 class="subsection-header">Why This Is the Climax</h3>
+            <div class="content-block">
+                <p>It splits the community and forces Quinn to choose sides. Bringing a concept of imbalance to the story leaves the reader on edge, if Quinn picks the "right" side or not.</p>
+            </div>
+
+            <h3 class="subsection-header">Emotional Impact on Character</h3>
+            <div class="content-block">
+                <p>Rashad feels broken and angry not only physically and mentally but literally, he was beaten due to police brutality without even being given a chance, it puts them in the mindset that being beaten for being who they are is "ok". Also Quinn feels guilty and conflicted due to the decisions and choices he has to make throughout the story like for example choosing the sides he wants to be on in the book.</p>
+            </div>
+        </div>
+
+        <!-- RESISTANCE SECTION -->
+        <div class="section" id="resistance">
+            <h2 class="section-header">Resistance & Revolution</h2>
+
+            <h3 class="subsection-header">Individual Actions</h3>
+            <div class="content-block">
+                <p>Rashad shares his story and Quinn speaks up as a witness.</p>
+            </div>
+
+            <h3 class="subsection-header">Community Responses</h3>
+            <div class="content-block">
+                <p>Students wear protest shirts and march for justice. There is also graffiti of events that are happening due to racism.</p>
+            </div>
+
+            <h3 class="subsection-header">Systemic Changes (If Any)</h3>
+            <div class="content-block">
+                <p>Nothing directly but it sparks awareness and calls for accountability.</p>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE STORY SECTION -->
+        <div class="section" id="story">
+            <h2 class="section-header">Interactive Story: Choose Your Path</h2>
+
+            <div id="scene-1" class="story-scene">
+                <h3 class="subsection-header">The Beating</h3>
+                
+                <div class="content-block">
+                    <p>Friday evening at Jerry's Corner Mart. Rashad is buying chips before heading to a party. A woman accidentally trips over him. The chips fall. Officer Paul Galluzzo sees a Black teenager and a white woman on the ground and makes an immediate assumption. Without asking questions, without investigating, without giving Rashad a chance to explain, Paul slams him to the ground and begins beating him.</p>
+                </div>
+
+                <div class="quote-box">
+                    "I wasn't stealing anything. I wasn't doing anything wrong. But none of that mattered."
+                </div>
+
+                <button class="choice-btn" onclick="showScene(2)">Continue to Quinn's Dilemma →</button>
+            </div>
+
+            <div id="scene-2" class="story-scene" style="display: none;">
+                <h3 class="subsection-header">Quinn's Dilemma</h3>
+                
+                <div class="content-block">
+                    <p>Quinn sees everything. Paul is his best friend's brother—a father figure. Speaking up risks everything.</p>
+                </div>
+
+                <div class="poll-box">
+                    <h3>What Would You Do?</h3>
+                    <p>You witnessed the truth. What's your choice?</p>
+                </div>
+
+                <button class="choice-btn" onclick="showScene(3)">Stay Silent</button>
+                <button class="choice-btn" onclick="showScene(4)">Speak Up Publicly</button>
+                <button class="choice-btn" onclick="showScene(5)">Talk Privately to Paul</button>
+                <button class="back-btn" onclick="showScene(1)">← Back</button>
+            </div>
+
+            <div id="scene-3" class="story-scene" style="display: none;">
+                <h3 class="subsection-header">The Cost of Silence</h3>
+                
+                <div class="content-block">
+                    <p>You choose silence. At first, it seems easier. Your friendship with Guzzo stays intact. Basketball practice continues like normal. Nobody gives you angry looks in the hallway.</p>
+                    
+                    <p>But something changes inside you. Every time you see Rashad's empty desk, you feel it. Every time someone defends Paul, you know the truth they don't know.</p>
+                </div>
+
+                <button class="choice-btn" onclick="showScene(6)">See What Happens Next →</button>
+                <button class="back-btn" onclick="showScene(2)">← Try Different Choice</button>
+            </div>
+
+            <div id="scene-4" class="story-scene" style="display: none;">
+                <h3 class="subsection-header">Speaking Truth</h3>
+                
+                <div class="content-block">
+                    <p>You decide to speak publicly about what you witnessed. It's terrifying. You know what it will cost you.</p>
+                    
+                    <p>Guzzo confronts you at practice. "How could you do this to my family?" Other players take sides. The team fractures.</p>
+                    
+                    <p>But something else happens too. Students you don't even know thank you. Rashad's family knows the truth now.</p>
+                </div>
+
+                <div class="quote-box">
+                    <p>"I'm not the protesting type. But what type am I?"</p>
+                </div>
+
+                <button class="choice-btn" onclick="showScene(6)">See What Happens Next →</button>
+                <button class="back-btn" onclick="showScene(2)">← Try Different Choice</button>
+            </div>
+
+            <div id="scene-5" class="story-scene" style="display: none;">
+                <h3 class="subsection-header">Private Confrontation</h3>
+                
+                <div class="content-block">
+                    <p>You try the middle path: talking to Paul privately.</p>
+                    
+                    <p>Paul doesn't want to hear it. "You don't understand what it's like out there," he says. "That kid was resisting." You know that's not true. You were there.</p>
+                    
+                    <p>The conversation goes nowhere. You realize that private conversations won't change anything.</p>
+                </div>
+
+                <button class="choice-btn" onclick="showScene(4)">Decide to Speak Publicly After All →</button>
+                <button class="choice-btn" onclick="showScene(3)">Give Up and Stay Silent →</button>
+                <button class="back-btn" onclick="showScene(2)">← Try Different Choice</button>
+            </div>
+
+            <div id="scene-6" class="story-scene" style="display: none;">
+                <h3 class="subsection-header">The Movement</h3>
+                
+                <div class="content-block">
+                    <p>Students refuse to accept what happened to Rashad. They organize, create art, wear protest shirts, and plan a march.</p>
+                    
+                    <p>"RASHAD IS ABSENT AGAIN TODAY" appears in graffiti across the school. The message is clear: his absence isn't acceptable.</p>
+                </div>
+
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Black_Lives_Matter_Marching_on_Plymouth_Avenue_-_Jamar_Clark_Protest_%2823050055045%29.jpg" alt="Black Lives Matter protest march">
+
+                <button class="choice-btn" onclick="showSection('connections')">Explore Real-World Connections →</button>
+                <button class="back-btn" onclick="showScene(1)">← Start Over</button>
+            </div>
+        </div>
+
+        <!-- MIRROR TO SOCIETY SECTION -->
+        <div class="section" id="connections">
+            <h2 class="section-header">Mirror to Society</h2>
+
+            <h3 class="subsection-header">What This Story Reveals About Our Current World</h3>
+            <div class="content-block">
+                <p>This story reveals the hardship and harsh realities young ethnic teens have to face for simply living in a world filled with police brutality and systematic racism.</p>
+            </div>
+
+            <h3 class="subsection-header">Connection to Current Events</h3>
+
+            <div class="info-box">
+                <h4>George Floyd (May 25, 2020)</h4>
+                <p>George Perry Floyd Jr. was an African American man who was murdered by a white police officer in Minneapolis, Minnesota, during an arrest made after a store clerk suspected that Floyd used a fake twenty-dollar bill, on May 25, 2020.</p>
+                <p style="margin-top: 10px;">Rashad being arrested by Guzzo's brother, Rashad was beaten brutally by a police officer based on an assumption, he was not resisting he was simply trying to breathe.</p>
+                <p style="margin-top: 10px;">Like Rashad, George Floyd was accused of something minor. They both weren't resisting but still were brutalized.</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Tyre Nichols' Death Sparks Calls for Reform (CNN)</h4>
+                <p>Nichols was beaten by cops over a misunderstanding that was minor like with what happened with Rashad.</p>
+                <p style="margin-top: 10px;">Tyre Nichols was pulled over for a traffic stop in Memphis and was beaten so badly that he passed away. This was similar to Rashad's beating at the store: it was something minor that resulted in something excessive.</p>
+            </div>
+
+            <h3 class="subsection-header">Historical Examples</h3>
+
+            <div class="info-box">
+                <h4>Rodney King Beating (1991)</h4>
+                <p>Cops beat King brutally on video which led to riots similar to the book's division over racism.</p>
+                <p style="margin-top: 10px;">Rodney King was beaten by the LAPD in 1991 after a car chase. A bystander recorded the whole thing on video, and the officers were still not found guilty. This is similar to the community in All-American Boys in how the community splits and protests after Rashad's beating.</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Emmett Till Murder (1955)</h4>
+                <p>Young Black teen killed over false accusation shows the history of racial violence towards the Black community.</p>
+                <p style="margin-top: 10px;">Emmett Till was a 14-year-old Black boy visiting Mississippi. A white woman lied and said he whistled at her. Emmet was kidnapped by two white men and was killed.</p>
+            </div>
+
+            <h3 class="subsection-header">What It Shows About Human Nature</h3>
+            <div class="content-block">
+                <p>All American Boys reveals human nature by exploring how people deal with prejudice, systemic injustice, and personal responsibility, which shows the conflict between being ignorant and confronting any actual harsh realities, and focusing on our bias and growth as the characters face any stereotypes, standing up to injustice, failing to stand up to injustice, and redefining what it truly means to be all-American beyond the skin color. The book deeply showcases the roots of fixed beliefs, the struggle with emotions especially anger and grief, and the journey from childhood to adulthood immaturity to a better understanding of humanity, both good and bad.</p>
+                <p style="margin-top: 15px;">We see this when Quinn struggles with loyalty to Paul's family and telling the truth. This represents how, when people know the truth but find it easier to stay comfortable and quiet.</p>
+            </div>
+
+            <h3 class="subsection-header">Warning or Hope for the Future</h3>
+            <div class="content-block">
+                <p>All American Boys should be a reminder to treat people equally, to treat people as human beings, that if events like these keep on happening to certain ethnic groups the events would end up being normalized, everyday a young teen will die of police brutality and it will be treated as "normal".</p>
+            </div>
+        </div>
+
+        <!-- INTERVIEWS SECTION -->
+        <div class="section" id="interviews">
+            <h2 class="section-header">Community Voices: Interviews</h2>
+
+            <div class="content-block">
+                <p>We interviewed a member of our school community about racism, police brutality, and the themes in All American Boys.</p>
+            </div>
+
+            <h3 class="subsection-header">Interview Responses</h3>
+
+            <div class="info-box">
+                <h4>Question 1: What actions do you take to help prevent racism in our school?</h4>
+                <p>"Personally I make sure that I include people in the things that I do and point out things that people say when it is racist."</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Question 2: How does police brutality affect students like us in real life?</h4>
+                <p>"In real life I think police brutality can screw students up mentally because they are told at a young age that police are good people but when some are bad then it makes us question who will protect us."</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Question 3: What's the biggest challenge Black teens face with stereotypes today?</h4>
+                <p>"I think the biggest stereotype is that some people think we are uneducated in many high ranking school the Black teen is very minimal whether that is due to the economic circumstances or just location preferences unfortunately due to the history of the US the Black community does have a major setback in the area of education."</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Question 4: How can students be better allies against racism?</h4>
+                <p>"The best way to be allies against racism is to stand up for those who can't themselves and support those who do stand up for themselves."</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Question 5: What advice do you have for dealing with unfair treatment?</h4>
+                <p>"The advice that I have for unfair treatment is to either educate people or encourage them to self educate on the subject of humans all be equally the same."</p>
+            </div>
+
+        </div>
+
+        <!-- TAKE ACTION SECTION -->
+        <div class="section" id="action">
+            <h2 class="section-header">Take Action: What You Can Do</h2>
+
+            <div class="quote-box" style="background: #1a1a1a; color: #ffffff; border-left: 3px solid #ffffff;">
+                <p style="color: #ffffff; font-size: 1.2em; font-weight: 600;">"Rashad is absent again today. That's not right. That's not okay."</p>
+            </div>
+
+            <div class="content-block">
+                <p>All American Boys should be a reminder and warning to treat people equally, to treat people as human beings. If traumatic events keep happening to certain ethnic groups, the events will be normalized. We can't let that happen.</p>
+            </div>
+
+            <h3 class="subsection-header">Our Call to Action</h3>
+            
+            <div class="theme-grid">
+                <div class="theme-card">
+                    <h4>Join Movements</h4>
+                    <p>Support Black Lives Matter and fight for racial justice.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>Speak Up</h4>
+                    <p>Don't stay quiet when you witness racism.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>Educate Yourself</h4>
+                    <p>Learn about systemic racism and its history and how you can be a better ally.</p>
+                </div>
+                <div class="theme-card">
+                    <h4>Support BLM</h4>
+                    <p>Amplify Black voices, and show up for protests.</p>
+                </div>
+            </div>
+
+            <div class="info-box" style="background: #1a1a1a; color: #ffffff; border-left: 3px solid #ffffff; margin-top: 30px;">
+                <h4 style="color: #ffffff;">Remember</h4>
+                <p style="color: #ffffff;">Being an ally means risking relationships and comfort. But it's necessary to stand up for those who can't themselves and support those who do stand up for themselves.</p>
+                <p style="color: #ffffff; margin-top: 15px; font-weight: 600;">The question isn't whether you'll face injustice, it's what type of person will you be when you do?</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let voteData = {
+            necessary: 0,
+            shouldnt: 0,
+            both: 0
+        };
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showScene(sceneNum) {
+            document.querySelectorAll('[id^="scene-"]').forEach(s => s.style.display = 'none');
+            document.getElementById('scene-' + sceneNum).style.display = 'block';
+            window.scrollTo({ top: 200, behavior: 'smooth' });
+        }
+
+        function recordVote(option) {
+            voteData[option]++;
+            const total = voteData.necessary + voteData.shouldnt + voteData.both;
+            
+            const pollBox = event.target.parentElement;
+            pollBox.innerHTML = `
+                <h3>What Others Think</h3>
+                <div class="poll-result">
+                    <div class="poll-label">It's necessary for survival: ${Math.round((voteData.necessary/total)*100)}%</div>
+                    <div class="poll-bar">
+                        <div class="poll-bar-fill" style="width: ${(voteData.necessary/total)*100}%">${voteData.necessary}</div>
+                    </div>
+                </div>
+                <div class="poll-result">
+                    <div class="poll-label">We shouldn't have to live like this: ${Math.round((voteData.shouldnt/total)*100)}%</div>
+                    <div class="poll-bar">
+                        <div class="poll-bar-fill" style="width: ${(voteData.shouldnt/total)*100}%">${voteData.shouldnt}</div>
+                    </div>
+                </div>
+                <div class="poll-result">
+                    <div class="poll-label">Both are true: ${Math.round((voteData.both/total)*100)}%</div>
+                    <div class="poll-bar">
+                        <div class="poll-bar-fill" style="width: ${(voteData.both/total)*100}%">${voteData.both}</div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
